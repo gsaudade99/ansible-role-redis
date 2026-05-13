@@ -1,4 +1,4 @@
 ---
-__redis_package: redis
-redis_daemon: redis
-redis_conf_path: /etc/redis.conf
+__redis_package: "{{ 'valkey' if redis_implementation == 'valkey' else 'redis' }}"
+redis_daemon: "{{ 'valkey' if redis_implementation == 'valkey' else 'redis' }}"
+redis_conf_path: "/etc/{{ 'valkey/valkey' if redis_implementation == 'valkey' else 'redis' }}.conf"
